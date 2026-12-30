@@ -1,1 +1,805 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jennifer Ellen Jones, M.S. | Agricultural Technology, Precision Ag &amp; Fleet Logistics</title>
+  <meta name="description" content="Portfolio of Jennifer Ellen Jones, M.S. (Clemson University) — Agricultural Technology & Logistics Specialist, FAA Part 107 Remote Pilot, and SC Class A CDL operator specializing in Python/PostGIS, UAV multispectral agronomy, and fleet telematics." />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Jennifer Ellen Jones",
+    "honorificSuffix": "M.S.",
+    "jobTitle": "Agricultural Technology & Logistics Specialist",
+    "email": "mailto:jennifer@jenniferellenjones.com",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Columbia",
+      "addressRegion": "SC",
+      "addressCountry": "US"
+    },
+    "worksFor": {
+      "@type": "GovernmentOrganization",
+      "name": "South Carolina Department of Agriculture"
+    },
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "Clemson University"
+    },
+    "hasCredential": [
+      { "@type": "EducationalOccupationalCredential", "name": "South Carolina Class A Commercial Driver's License (CDL)" },
+      { "@type": "EducationalOccupationalCredential", "name": "FAA Part 107 Remote Pilot Certificate" },
+      { "@type": "EducationalOccupationalCredential", "name": "Esri ArcGIS Pro Fundamentals" }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --sand: #f6f4ec;
+      --card: #ffffff;
+      --card-tint: #eef1e6;
+      --loam: #1d3b22;
+      --loam-mid: #2d5734;
+      --ochre: #c85a17;
+      --ochre-soft: #fdf1e8;
+      --ochre-border: #f3c8aa;
+      --ink: #1a211b;
+      --ink-body: #3d483e;
+      --ink-muted: #677468;
+      --line: #d7ddd0;
+      --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --serif: "Fraunces", "Georgia", serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--sand);
+      background-image:
+        repeating-radial-gradient(circle at 12% 18%, transparent 0, transparent 38px, rgba(29, 59, 34, 0.03) 39px, transparent 40px),
+        repeating-radial-gradient(circle at 88% 72%, transparent 0, transparent 52px, rgba(200, 90, 23, 0.028) 53px, transparent 54px);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Field Navigation */
+    header.nav-band {
+      background: var(--loam);
+      color: #f3f6ef;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 3px solid var(--ochre);
+    }
+
+    .nav-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 800;
+      font-size: 0.98rem;
+      letter-spacing: 0.03em;
+    }
+
+    .coord-tag {
+      font-family: var(--mono);
+      font-size: 0.73rem;
+      font-weight: 600;
+      padding: 0.18rem 0.5rem;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 4px;
+      color: #dce6d5;
+    }
+
+    nav.links {
+      display: flex;
+      gap: 1.25rem;
+      font-size: 0.86rem;
+      font-weight: 600;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    nav.links a {
+      color: #dce6d5;
+      text-decoration: none;
+    }
+
+    nav.links a:hover { color: #ffffff; }
+
+    nav.links a.mail-pill {
+      background: var(--ochre);
+      color: #ffffff;
+      padding: 0.3rem 0.7rem;
+      border-radius: 5px;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2.75rem 1.5rem 4.75rem;
+    }
+
+    /* Hero Atlas Card */
+    .atlas-hero {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 2.5rem;
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 2.25rem;
+      box-shadow: 0 4px 18px rgba(29, 59, 34, 0.05);
+      margin-bottom: 1.5rem;
+    }
+
+    .domain-ribbon {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .ribbon-tag {
+      font-family: var(--mono);
+      font-size: 0.73rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.24rem 0.65rem;
+      border-radius: 4px;
+      background: var(--card-tint);
+      color: var(--loam);
+    }
+
+    .atlas-hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.1rem, 4vw, 2.85rem);
+      line-height: 1.14;
+      color: var(--loam);
+      margin-bottom: 0.85rem;
+    }
+
+    .atlas-hero p.summary {
+      color: var(--ink-body);
+      font-size: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.68rem 1.2rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-decoration: none;
+      border: 1px solid transparent;
+    }
+
+    .btn-loam {
+      background: var(--loam);
+      color: #ffffff;
+    }
+
+    .btn-outline {
+      background: var(--sand);
+      color: var(--loam);
+      border-color: var(--line);
+    }
+
+    .btn:hover { opacity: 0.92; }
+
+    /* Operational Credentials Box */
+    .license-panel {
+      background: var(--sand);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .license-panel h2 {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ochre);
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 0.5rem;
+    }
+
+    .lic-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.12rem;
+    }
+
+    .lic-item strong {
+      font-size: 0.93rem;
+      color: var(--ink);
+    }
+
+    .lic-item span {
+      font-size: 0.81rem;
+      color: var(--ink-muted);
+    }
+
+    /* Field Impact Bar */
+    .impact-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-bottom: 3.25rem;
+    }
+
+    .impact-tile {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--ochre);
+      border-radius: 10px;
+      padding: 1.15rem 1.25rem;
+    }
+
+    .impact-num {
+      font-family: var(--serif);
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--loam);
+      line-height: 1.15;
+      margin-bottom: 0.25rem;
+    }
+
+    .impact-caption {
+      font-size: 0.82rem;
+      color: var(--ink-body);
+      line-height: 1.4;
+    }
+
+    /* Section Headings */
+    .section-head {
+      margin-bottom: 1.35rem;
+    }
+
+    .section-head .eyebrow {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ochre);
+      margin-bottom: 0.25rem;
+    }
+
+    .section-head h2 {
+      font-family: var(--serif);
+      font-size: 1.7rem;
+      color: var(--loam);
+    }
+
+    section.block {
+      margin-bottom: 3.5rem;
+    }
+
+    /* 3-Column GIS & Telematics Project Grid */
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+    }
+
+    .proj-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .proj-scale {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+      background: var(--ochre-soft);
+      color: var(--ochre);
+      border: 1px solid var(--ochre-border);
+      margin-bottom: 0.75rem;
+    }
+
+    .proj-card h3 {
+      font-family: var(--serif);
+      font-size: 1.22rem;
+      color: var(--loam);
+      margin-bottom: 0.5rem;
+    }
+
+    .proj-card p {
+      font-size: 0.9rem;
+      color: var(--ink-body);
+      margin-bottom: 1.1rem;
+    }
+
+    .layer-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .layer-tags span {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      background: var(--sand);
+      border: 1px solid var(--line);
+      padding: 0.16rem 0.5rem;
+      border-radius: 4px;
+      color: var(--ink-body);
+    }
+
+    .proj-link {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--loam-mid);
+      text-decoration: none;
+      border-top: 1px solid var(--line);
+      padding-top: 0.85rem;
+      display: block;
+    }
+
+    .proj-link:hover { color: var(--ochre); }
+
+    /* Career Operations Timeline */
+    .ops-list {
+      display: grid;
+      gap: 1.15rem;
+    }
+
+    .ops-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 1.5rem 1.75rem;
+    }
+
+    .ops-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .ops-header h3 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--loam);
+    }
+
+    .ops-dates {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ochre);
+    }
+
+    .ops-org {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-bottom: 0.8rem;
+    }
+
+    .ops-card ul {
+      padding-left: 1.15rem;
+      font-size: 0.91rem;
+      color: var(--ink-body);
+      display: grid;
+      gap: 0.4rem;
+    }
+
+    /* Clemson Degrees & Field Matrix */
+    .split-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+    }
+
+    .info-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+
+    .info-card h3 {
+      font-family: var(--serif);
+      font-size: 1.18rem;
+      color: var(--loam);
+      margin-bottom: 0.95rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .deg-block {
+      margin-bottom: 1.1rem;
+    }
+
+    .deg-block:last-child { margin-bottom: 0; }
+
+    .deg-block strong {
+      display: block;
+      font-size: 0.97rem;
+      color: var(--ink);
+    }
+
+    .deg-block .meta {
+      font-family: var(--mono);
+      font-size: 0.77rem;
+      color: var(--ochre);
+      font-weight: 700;
+      margin: 0.15rem 0 0.3rem;
+    }
+
+    .deg-block p {
+      font-size: 0.87rem;
+      color: var(--ink-body);
+    }
+
+    .skill-dl {
+      display: grid;
+      gap: 0.7rem;
+      font-size: 0.88rem;
+    }
+
+    .skill-dl div strong {
+      color: var(--loam);
+      display: inline-block;
+      min-width: 115px;
+    }
+
+    footer {
+      margin-top: 3.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+
+    footer a {
+      color: var(--loam);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    @media (max-width: 920px) {
+      .atlas-hero, .project-grid, .split-2 { grid-template-columns: 1fr; }
+      .impact-strip { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      .impact-strip { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="nav-band">
+    <div class="nav-wrap">
+      <div class="brand-mark">
+        <span>JENNIFER ELLEN JONES</span>
+        <span class="coord-tag">34.0007&deg; N, 81.0348&deg; W &bull; SC</span>
+      </div>
+      <nav class="links">
+        <a href="#projects">GIS &amp; Fleet Projects</a>
+        <a href="#experience">20-Yr Field Track</a>
+        <a href="#education">Clemson Degrees</a>
+        <a href="#capabilities">Tech &amp; Compliance</a>
+        <a class="mail-pill" href="mailto:jennifer@jenniferellenjones.com">jennifer@jenniferellenjones.com</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero + Operational Licenses -->
+    <section class="atlas-hero">
+      <div>
+        <div class="domain-ribbon">
+          <span class="ribbon-tag">Precision Agriculture</span>
+          <span class="ribbon-tag">Python / PostGIS / QGIS</span>
+          <span class="ribbon-tag">Agricultural Logistics</span>
+        </div>
+        <h1>Jennifer Ellen Jones, M.S.</h1>
+        <p class="summary">
+          Agricultural technologist and precision-agriculture operations leader with 20+ years across South Carolina row crops, poultry supply chains, farm credit underwriting, and heavy equipment/input logistics. Bridges hands-on field agronomy, Class A CDL transport, and FAA Part 107 multispectral UAV operations with reproducible Python, PostGIS, and telematics pipelines at the South Carolina Department of Agriculture.
+        </p>
+        <div class="hero-actions">
+          <a id="gh-profile-btn" class="btn btn-loam" href="https://github.com/jenniferellenjones" target="_blank" rel="noopener">
+            GitHub Code &amp; GIS Layers &nearr;
+          </a>
+          <a class="btn btn-outline" href="mailto:jennifer@jenniferellenjones.com">
+            jennifer@jenniferellenjones.com
+          </a>
+          <a class="btn btn-outline" href="#experience">
+            Field &amp; Agency Record
+          </a>
+        </div>
+      </div>
+
+      <aside class="license-panel">
+        <h2>Active Licenses &amp; Certifications</h2>
+        <div class="lic-item">
+          <strong>Class A Commercial Driver's License (CDL)</strong>
+          <span>State of South Carolina (2025) &bull; Heavy Equipment &amp; Ag Input Transport</span>
+        </div>
+        <div class="lic-item">
+          <strong>FAA Part 107 Certified Remote Pilot</strong>
+          <span>Federal Aviation Administration (2024) &bull; Multispectral UAV Surveys</span>
+        </div>
+        <div class="lic-item">
+          <strong>Esri ArcGIS Pro Fundamentals</strong>
+          <span>Geospatial Parcel, Conservation &amp; SSURGO Soil Analytics (2024)</span>
+        </div>
+        <div class="lic-item">
+          <strong>Regulatory &amp; Safety Compliance</strong>
+          <span>DOT / FMCSA ELD, FSMA Produce Safety, GAP &amp; SC Pesticide Standards</span>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Quantitative Field Impact Strip -->
+    <section class="impact-strip">
+      <div class="impact-tile">
+        <div class="impact-num">-22% Water</div>
+        <div class="impact-caption">Irrigation water reduction across 1,800 pilot acres &amp; 40+ South Carolina farms</div>
+      </div>
+      <div class="impact-tile">
+        <div class="impact-num">-18% Nitrogen</div>
+        <div class="impact-caption">Nitrogen fertilizer reduction with no yield loss in replicated Clemson UAV trials</div>
+      </div>
+      <div class="impact-tile">
+        <div class="impact-num">1,200+ Fields</div>
+        <div class="impact-caption">Mapped with USDA SSURGO soil layers, sensor telemetry, and crop histories</div>
+      </div>
+      <div class="impact-tile">
+        <div class="impact-num">-11% Fuel</div>
+        <div class="impact-caption">Fleet diesel savings (-25% idle time) via ELD telematics &amp; route optimization</div>
+      </div>
+    </section>
+
+    <!-- Featured Open-Source Repositories -->
+    <section id="projects" class="block">
+      <div class="section-head">
+        <div class="eyebrow">Open-Source Agronomy, GIS &amp; Fleet Pipelines</div>
+        <h2>Selected Technical Projects</h2>
+      </div>
+
+      <div class="project-grid">
+        <article class="proj-card">
+          <div>
+            <span class="proj-scale">1,200+ Fields Architecture &bull; GeoJSON</span>
+            <h3>Palmetto Farm Data Atlas</h3>
+            <p>
+              Queries live South Carolina USDA NRCS SSURGO soil series properties via the Soil Data Access API, fuses root-zone water storage with LoRa soil-moisture probe readings, and exports RFC 7946 GeoJSON variable-rate irrigation zones.
+            </p>
+            <div class="layer-tags">
+              <span>Python</span>
+              <span>USDA SSURGO API</span>
+              <span>PostGIS / QGIS</span>
+              <span>GeoJSON</span>
+            </div>
+          </div>
+          <a class="proj-link" data-repo="palmetto-farm-atlas" href="https://github.com/jenniferellenjones/palmetto-farm-atlas" target="_blank" rel="noopener">
+            github.com/jenniferellenjones/palmetto-farm-atlas &rarr;
+          </a>
+        </article>
+
+        <article class="proj-card">
+          <div>
+            <span class="proj-scale">50+ Ag Vehicles &bull; ELD Analytics</span>
+            <h3>FarmFleet Telematics</h3>
+            <p>
+              Audits ELD and J1939 trip logs across bulk-feed tankers, grain hoppers, and Class A lowboys—separating active PTO auger unloading from unscheduled idle waste, scoring Haversine route detours, and checking 150 air-mile ag HOS &amp; biosecurity washouts.
+            </p>
+            <div class="layer-tags">
+              <span>Python / Pandas</span>
+              <span>ELD Telematics</span>
+              <span>DOT / FMCSA HOS</span>
+              <span>Biosecurity</span>
+            </div>
+          </div>
+          <a class="proj-link" data-repo="farmfleet-telematics" href="https://github.com/jenniferellenjones/farmfleet-telematics" target="_blank" rel="noopener">
+            github.com/jenniferellenjones/farmfleet-telematics &rarr;
+          </a>
+        </article>
+
+        <article class="proj-card">
+          <div>
+            <span class="proj-scale">3 Sites, 480 Plots &bull; FAA Part 107</span>
+            <h3>Clemson UAV Nitrogen Trials</h3>
+            <p>
+              Reproducible multispectral pipeline computing V8 corn NDVI and Red-Edge NDRE, normalizing against high-N reference strips (Nitrogen Sufficiency Index), fitting quadratic-plateau yield curves, and generating variable-rate UAN prescriptions.
+            </p>
+            <div class="layer-tags">
+              <span>UAV Multispectral</span>
+              <span>NDRE / NDVI</span>
+              <span>SciPy Curve Fit</span>
+              <span>Pytest</span>
+            </div>
+          </div>
+          <a class="proj-link" data-repo="clemson-uav-nitrogen" href="https://github.com/jenniferellenjones/clemson-uav-nitrogen" target="_blank" rel="noopener">
+            github.com/jenniferellenjones/clemson-uav-nitrogen &rarr;
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 20+ Year Career Timeline -->
+    <section id="experience" class="block">
+      <div class="section-head">
+        <div class="eyebrow">2004 &ndash; Present &bull; South Carolina &amp; Southeast</div>
+        <h2>Professional Experience</h2>
+      </div>
+
+      <div class="ops-list">
+        <div class="ops-card">
+          <div class="ops-header">
+            <h3>Agricultural Technology &amp; Logistics Specialist</h3>
+            <span class="ops-dates">Jun 2025 &ndash; Present</span>
+          </div>
+          <div class="ops-org">South Carolina Department of Agriculture &bull; Columbia, SC</div>
+          <ul>
+            <li>Lead a statewide precision-agriculture and farm-data pilot across 40+ farms: deploy soil-moisture and weather sensor networks, integrate yield monitors, and author variable-rate prescriptions delivering a 22% irrigation water reduction across 1,800 acres.</li>
+            <li>Architect Python/PostgreSQL/PostGIS pipelines and QGIS dashboards for acreage, conservation, and supply-chain reporting supporting 12 county extension offices and regional grower meetings.</li>
+            <li>Coordinate heavy agricultural equipment and input logistics utilizing a Class A CDL—managing 60+ equipment moves and ~2.5M lbs of annual supplies while reducing logistics spend by 18% under full DOT/FMCSA, ELD, pesticide, and biosecurity compliance.</li>
+          </ul>
+        </div>
+
+        <div class="ops-card">
+          <div class="ops-header">
+            <h3>Graduate Research Assistant &mdash; Precision Agriculture Lab</h3>
+            <span class="ops-dates">Aug 2023 &ndash; May 2025</span>
+          </div>
+          <div class="ops-org">Clemson University, Department of Plant &amp; Environmental Sciences &bull; Clemson, SC</div>
+          <ul>
+            <li>Directed 3 replicated field trials investigating variable-rate nitrogen and UAV multispectral NDVI/NDRE in corn and soybean, cutting nitrogen application by 18% without yield penalty.</li>
+            <li>Engineered Python and R pipelines processing 2M+ sensor and yield-monitor records; co-authored a peer-reviewed article, presented at the ASA/SSSA International Annual Meeting, and trained 8 undergraduate researchers on FAA Part 107 flight and data protocols.</li>
+          </ul>
+        </div>
+
+        <div class="ops-card">
+          <div class="ops-header">
+            <h3>Agricultural Technology &amp; Data Analyst</h3>
+            <span class="ops-dates">2019 &ndash; 2023</span>
+          </div>
+          <div class="ops-org">AgFirst Farm Credit Bank &bull; Columbia, SC</div>
+          <ul>
+            <li>Built GIS parcel verification, remote-sensing crop analytics, and drought/flood exposure layers supporting agricultural loan underwriting and portfolio risk monitoring for 300+ borrowers across South Carolina and North Carolina.</li>
+            <li>Automated recurring credit and acreage reporting pipelines using Python, SQL, and Power BI, cutting monthly reporting turnaround time by 40%.</li>
+          </ul>
+        </div>
+
+        <div class="ops-card">
+          <div class="ops-header">
+            <h3>Agricultural Operations &amp; Transport Coordinator</h3>
+            <span class="ops-dates">2012 &ndash; 2019</span>
+          </div>
+          <div class="ops-org">Amick Farms &bull; Batesburg-Leesville, SC</div>
+          <ul>
+            <li>Directed feed, live poultry, and grain transport across 3 states supporting 40+ contract farms; deployed fleet telematics and route optimization to reduce fuel burn by 11% and vehicle idle time by 25% while enforcing strict DOT and biosecurity standards.</li>
+          </ul>
+        </div>
+
+        <div class="ops-card">
+          <div class="ops-header">
+            <h3>Precision Application &amp; Field Specialist</h3>
+            <span class="ops-dates">2004 &ndash; 2012</span>
+          </div>
+          <div class="ops-org">Southern States Cooperative &bull; Columbia, SC</div>
+          <ul>
+            <li>Executed grid soil sampling, custom fertilizer blending, variable-rate prescription authoring, and grower training on nutrient management, recordkeeping, and environmental safety.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education & Technical Matrix -->
+    <section id="education" class="block">
+      <div class="split-2">
+        <div class="info-card">
+          <h3>Clemson University Education</h3>
+          <div class="deg-block">
+            <strong>Master of Science, Plant and Environmental Sciences</strong>
+            <div class="meta">Clemson University &bull; May 2025 &bull; GPA 3.85 / 4.00</div>
+            <p>
+              Concentration in Precision Agriculture. Thesis: <em>&ldquo;UAV-Based Nitrogen Management in Southeastern Corn.&rdquo;</em> Coursework in Soil Fertility, Plant Physiology, Applied Statistics (R), GIS for Environmental Analysis, and Agricultural Economics.
+            </p>
+          </div>
+          <div class="deg-block">
+            <strong>Bachelor of Science, Agricultural Mechanization &amp; Business</strong>
+            <div class="meta">Clemson University &bull; May 2004 &bull; Minor in Computer Science</div>
+            <p>
+              GPA 3.60 / 4.00 &bull; Dean&rsquo;s List &bull; Agricultural Mechanization Club.
+            </p>
+          </div>
+        </div>
+
+        <div id="capabilities" class="info-card">
+          <h3>Agronomy, GIS &amp; Logistics Stack</h3>
+          <div class="skill-dl">
+            <div><strong>Data &amp; GIS:</strong> Python, R, SQL, PostgreSQL/PostGIS, QGIS, ArcGIS Pro, Power BI, Tableau, pandas, scikit-learn</div>
+            <div><strong>Precision Ag:</strong> UAV Multispectral (NDVI/NDRE), OpenDroneMap, John Deere Operations Center, Yield Monitors, LoRa/ESP32 Probes</div>
+            <div><strong>Agronomy:</strong> Variable-Rate Technology (VRT/VRI), Soil Fertility, IPM, Row-Crop Scouting, Poultry &amp; Grain Handling</div>
+            <div><strong>Fleet &amp; Regs:</strong> SC Class A CDL, ELD/Telematics, DOT/FMCSA HOS, FSMA Produce Safety, GAP, Biosecurity &amp; SC Pesticide Rules</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>&copy; <span id="yr"></span> Jennifer Ellen Jones, M.S. &bull; Columbia, South Carolina</span>
+      <span><a id="gh-foot" href="https://github.com/jenniferellenjones" target="_blank" rel="noopener">github.com/jenniferellenjones</a> &bull; <a href="mailto:jennifer@jenniferellenjones.com">jennifer@jenniferellenjones.com</a></span>
+    </footer>
+  </main>
+
+  <script>
+    // Update this single handle if you register a different GitHub username (e.g., "jjones-agtech")
+    const GITHUB_HANDLE = "jenniferellen";
+
+    document.getElementById("yr").textContent = new Date().getFullYear();
+    const heroBtn = document.getElementById("gh-profile-btn");
+    const footLink = document.getElementById("gh-foot");
+    if (heroBtn) heroBtn.href = `https://github.com/${GITHUB_HANDLE}`;
+    if (footLink) {
+      footLink.href = `https://github.com/${GITHUB_HANDLE}`;
+      footLink.textContent = `github.com/${GITHUB_HANDLE}`;
+    }
+    document.querySelectorAll("[data-repo]").forEach((el) => {
+      const repo = el.getAttribute("data-repo");
+      el.href = `https://github.com/${GITHUB_HANDLE}/${repo}`;
+      el.innerHTML = `github.com/${GITHUB_HANDLE}/${repo} &rarr;`;
+    });
+  </script>
+</body>
+</html>
